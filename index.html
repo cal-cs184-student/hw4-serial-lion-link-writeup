@@ -149,6 +149,8 @@
 				  <img src="assets/self_collision_1.png" width="400px"/>
 				  <figcaption>The cloth falls until its bottom edge hits the plane.</figcaption>
 				</td>
+			  </tr>
+			  <tr>
 				<td style="text-align: center;">
 				  <img src="assets/self_collision_2.png" width="400px"/>
 				  <figcaption>The rest keeps falling and folds over itself.</figcaption>
@@ -200,9 +202,105 @@
 
 
 		<h2>Part 5: Shaders</h2>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+		A shader program is a small program that runs on the gpu and it decides how things look on the image. 
+		It consists of two parts. First, a vertex shader, which runs once per vertex. It moves each vertex to its place on screen, 
+		and passes along data like its poisition, normal, and texture. The GPU then fills in the traingles. 
+		Second, a fragment shader that runs once per pixel and uses the previous data with the light and camera position
+		to choose the pixel's color. Lighting and materials come from the shader.
+		<br>
+		Blinn-Phong builds a surface's color from three parts. First ambien, which is a small constant amount of light, 
+		so shadowed areas aren't completely black. Diffuese is the matte part, it is brightest where the surface 
+		faces the light and gets dimmer as it turns away. Specular is the shiny lighting, it appears where light reflects toward the camera,
+		and the exponent p controls how small and sharp it is. Adding the three together gives the final color.
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/phong_ambient.png" width="400px"/>
+				  <figcaption>Blinn-Phong shading, ambient only.</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/phong_diffuse.png" width="400px"/>
+				  <figcaption>Blinn-Phong shading, diffuse only.</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/phong_specular.png" width="400px"/>
+				  <figcaption>Blinn-Phong shading, specular only.</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/phong_everything.png" width="400px"/>
+				  <figcaption>Full Blinn-Phong shading. </figcaption>
+				</td> 
+			  </tr>
+			</table>
+		</div>
+		<br>
+		We replaced texture_1.png with our cat image. The shader looks up the image at each pixel's UV coordinate and uses that color directly.
+		<figure>
+			<img src="assets/summer1.png" alt="Cloth draped over sphere" style="width:70%"/>
+			<!-- <figcaption>You can add images with captions!</figcaption> -->
+		</figure>
+		<figure>
+			<img src="assets/summer2.png" alt="Cloth draped over sphere" style="width:70%"/>
+			<!-- <figcaption>You can add images with captions!</figcaption> -->
+		</figure>
+		<br>
 
-		
+		Bump mapping only changes the normals, so the lighting makes the surface look bumpy but the shape stays smooth. You can see this at the sphere's edge, which stays perfectly round. Displacement mapping actually moves the vertices, so the shape changes and the edge becomes bumpy too.
+		With a coarse sphere (-o 16 -a 16), bump mapping still looks detailed because it works per pixel, but displacement looks blocky because there are too few vertices to follow the height map. With a fine sphere (-o 128 -a 128), displacement matches the texture much better, while bump mapping looks about the same.
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/cloth_bump.png" width="400px"/>
+				  <figcaption>Cloth with bump shader.</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/sphere_bump.png" width="400px"/>
+				  <figcaption>Sphere with bump shader.</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/displacement.png" width="400px"/>
+				  <figcaption>Sphere with displacement shader.</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<br>
+
+
+		The mirror shader reflects the camera's view direction off the surface and looks up that direction in a cube of environment images surrounding the scene. It only reflects the environment, not other objects, so the cloth doesn't show the sphere in its reflection.
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/sphere_only_mirror.png" width="400px"/>
+				  <figcaption>Mirror shader on the shpere.</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/sphere_cloth_mirror.png" width="400px"/>
+				  <figcaption>Mirror shader on the cloth over the sphere.</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/cloth_mirror.png" width="400px"/>
+				  <figcaption>Mirror shader on the cloth.</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<br>
+
+
 		</div>
 	</body>
 </html>

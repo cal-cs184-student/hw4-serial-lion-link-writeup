@@ -28,19 +28,19 @@
 	<body>
 		<div class="container">
 		<h1>CS184/284A Fall 2026 Homework 4 Write-Up</h1>
-		<div style="text-align: center;">Names: </div>
+		<div style="text-align: center;">Names: Marie-Anne Xu, Nicolas Rakela</div>
 
 		<br>
 
-		Link to webpage: (TODO) <a href="https://cs184.eecs.berkeley.edu/fa26">cs184.eecs.berkeley.edu/fa26</a>
+		Link to webpage: <a href="https://cal-cs184-student.github.io/hw4-serial-lion-link-writeup/">https://cal-cs184-student.github.io/hw4-serial-lion-link-writeup/</a>
 
 		<br>
 
-		Link to GitHub repository: (TODO) <a href="https://cs184.eecs.berkeley.edu/fa26">cs184.eecs.berkeley.edu/fa26</a>
+		Link to GitHub repository: <a href="https://github.com/cal-cs184-student/hw4-serial-lion-link">https://github.com/cal-cs184-student/hw4-serial-lion-link</a>
 
 		<figure>
 			<img src="assets/clothsim.png" alt="Cloth draped over sphere" style="width:70%"/>
-			<figcaption>You can add images with captions!</figcaption>
+			<!-- <figcaption>You can add images with captions!</figcaption> -->
 		</figure>
 
 		<!--
@@ -51,39 +51,88 @@
 		Give a high-level overview of what you implemented in this homework. Think about what you've built as a whole. Share your thoughts on what interesting things you've learned from completing the homework.
 
 		<h2>Part 1: Masses and springs</h2>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-		<p>Here is an example 2x2 gridlike structure using an HTML table. Each <b>tr</b> is a row and each <b>td</b> is a column in that row. You might find this useful for framing and showing your result images in an organized fashion.</p>
+		The grid building function was fairly straightforward; when iterating through the 2D array of points we set the y or z axis depending on the orientation. Then we pin whichever points are given by the cloth parameters and set the point mass in the cloth parameters. For the springs, we just followed the cases for structural, shearing, and bending in the spec, just checking for the edge cases as well. 
+		<!-- <p>Here is an example 2x2 gridlike structure using an HTML table. Each <b>tr</b> is a row and each <b>td</b> is a column in that row. You might find this useful for framing and showing your result images in an organized fashion.</p> -->
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/clothsim.png" width="400px"/>
-				  <figcaption>Caption goes here.</figcaption>
+				  <img src="assets/part1_full.png" width="400px"/>
+				  <figcaption>pinned2.json with all constraints (3).</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/clothsim.png" width="400px"/>
-				  <figcaption>Caption goes here.</figcaption>
+				  <img src="assets/part1_noshearing.png" width="400px"/>
+				  <figcaption>Wireframe without shearing constraints (1).</figcaption>
 				</td>
 			  </tr>
-			  <tr>
+			  <!-- <tr> -->
 				<td style="text-align: center;">
+				  <img src="assets/part1_shearing.png" width="400px"/>
+				  <figcaption>Wireframe with only shearing constraints (2).</figcaption>
+				</td>
+				<!-- <td style="text-align: center;">
 				  <img src="assets/clothsim.png" width="400px"/>
 				  <figcaption>Caption goes here.</figcaption>
-				</td>
-				<td style="text-align: center;">
-				  <img src="assets/clothsim.png" width="400px"/>
-				  <figcaption>Caption goes here.</figcaption>
-				</td>
-			  </tr>
+				</td> -->
+			  <!-- </tr> -->
 			</table>
 		</div>
 
 		<h2>Part 2: Simulation via numerical integration</h2>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+		When the cloth has a very low ks, it is more "elastic", like it can bounce back and has greater movement. On the other hand, a lower ks results in more stiffness. Density controls the "weight" of the cloth; higher density results in a very "tight" and also stiff cloth, while a lower density results in more movement, more ripples. Damping controls how much residual energy the cloth appears to move with, so it takes longer for the cloth to settle but with more rippling when the damping is lower and on a higher damping the cloth appears to gently float down. 
+
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/pinned4.png" width="400px"/>
+				  <figcaption>pinned4.json with default parameters.</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/high_ks.png" width="400px"/>
+				  <figcaption>pinned2 with high (50000) ks.</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/high_density.png" width="400px"/>
+				  <figcaption>pinned2 with high (5000) density.</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/high_damping.png" width="400px"/>
+				  <figcaption>pinned2 with high (1%) damping. </figcaption>
+				</td> 
+			  </tr>
+			</table>
+		</div>
 
 		<h2>Part 3: Handling collisions with other objects</h2>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+		For our implementation of collisions with spheres, we first compute the tangent point of the given point mass and the sphere by calculating the vector from the origin of the sphere to the radius in the direction of the origin-pointmass vector. Then, for all the point masses that are actually on the path to the sphere, we apply the correction vector that bounds the point mass to the surface of the sphere. Likewise for planes, we calculate which side of the plane the point mass is on and apply the correction vector and bound the points that would have "passed" through the plane. 
+
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/sphere_default.png" width="400px"/>
+				  <figcaption>Default sphere in its final resting state (ks = 5000).</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/sphere_500.png" width="400px"/>
+				  <figcaption>Sphere with ks = 500.</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/sphere_50000.png" width="400px"/>
+				  <figcaption>Sphere with ks = 50000.</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/plane.png" width="400px"/>
+				  <figcaption>Cloth lying on plane. </figcaption>
+				</td> 
+			  </tr>
+			</table>
+		</div>
 
 		<h2>Part 4: Handling self-collisions</h2>
 		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.

@@ -48,7 +48,7 @@
 		-->
 
 		<h2>Overview</h2>
-		Give a high-level overview of what you implemented in this homework. Think about what you've built as a whole. Share your thoughts on what interesting things you've learned from completing the homework.
+		In this homework, we built a real-time cloth simulator. It models the cloth as a grid of point masses connected by springs, moves them with Verlet integration, handles collisions with spheres, planes, and the cloth itself, and renders it with GPU shaders for diffuse, Blinn-Phong, texture, bump, displacement, and mirror effects. One interesting thing we learned is how connected the pieces are. For example, a small bug in the plane collision only showed up during self-collision and it took a while for us to figure out.
 
 		<h2>Part 1: Masses and springs</h2>
 		The grid building function was fairly straightforward; when iterating through the 2D array of points we set the y or z axis depending on the orientation. Then we pin whichever points are given by the cloth parameters and set the point mass in the cloth parameters. For the springs, we just followed the cases for structural, shearing, and bending in the spec, just checking for the edge cases as well. 

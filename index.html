@@ -135,24 +135,74 @@
 		</div>
 
 		<h2>Part 4: Handling self-collisions</h2>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+		To implement self-collisions we use spatial hashing, which allows us to not have to compare every pair
+		of points masses. Each step, build_spatial_map places every point mass into a 3D box, using hash_position 
+		to turn its position into a box ID. Next, the function self_collide checks the point mass against others on the same box. 
+		We set the point mass 2x thickness apart when two point masses are less than that distance apart. All of 
+		the pushes get averaged and divided by the simulation steps so that the cloth moves smoothly. 
+		<br>
+
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/self_collision_1.png" width="400px"/>
+				  <figcaption>The cloth falls until its bottom edge hits the plane.</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/self_collision_2.png" width="400px"/>
+				  <figcaption>The rest keeps falling and folds over itself.</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/self_collision_3.png" width="400px"/>
+				  <figcaption>The cloth ends up as a layered pile, which slowly spreads out because nothing slows down the push between points.</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+
+		<br>
+		Higher density makes the cloth look heavier, so the springs have a harder time holding
+		the cloths shape. 
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/self_collisions_d1.png" width="400px"/>
+				  <figcaption>Cloth with density=1. The cloth falls and forms few large folds.</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/self_collision_d1000.png" width="400px"/>
+				  <figcaption>Cloth with density=1000. The cloth falls and forms many little folds.</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+
+		<br>
+		Changing ks does the opposite: low ks makes the cloth floppy and wrinkly, and high ks makes it stiffer, with broader folds.
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/self_collision_ks1.png" width="400px"/>
+				  <figcaption>Cloth with ks=1. The cloth falls and forms many little folds.</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/self_collision_ks5000.png" width="400px"/>
+				  <figcaption>Cloth with ks=5000. The cloth falls and forms few large folds.</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+
 
 		<h2>Part 5: Shaders</h2>
 		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
-		<h2>(Optional) Part 6: Extra Credit - Additional cloth simulation features!</h2>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 		
-		<h2>Additional Notes (please remove)</h2>
-		<ul>
-			<li>You can also add code if you'd like as so: <code>code code code</code></li>
-			<li>If you'd like to add math equations, 
-				<ul>
-					<li>You can write inline equations like so: \( a^2 + b^2 = c^2 \)</li>
-					<li>You can write display equations like so: \[ a^2 + b^2 = c^2 \]</li>
-				</ul>
-			</li>
-		</ul>
 		</div>
 	</body>
 </html>
